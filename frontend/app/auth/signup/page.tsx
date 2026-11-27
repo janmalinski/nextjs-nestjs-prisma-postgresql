@@ -6,7 +6,7 @@ import { useActionState, useState } from "react";
 import createUser from "./create-user";
 
 export default function Signup() {
-  const [state, formAction] = useActionState(createUser, { error: "" });
+  const [state, formAction] = useActionState(createUser, { email: "", password: "" });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -20,8 +20,8 @@ export default function Signup() {
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          error={!!state.error}
-          helperText={state.error}
+          error={!!state.email}
+          helperText={state.email}
         />
         <TextField
           name="password"
@@ -30,8 +30,8 @@ export default function Signup() {
           type="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          error={!!state.error}
-          helperText={state.error}
+          error={!!state.password}
+          helperText={state.password}
         />
         <Button type="submit" variant="contained">
           Signup
