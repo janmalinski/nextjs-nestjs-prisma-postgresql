@@ -1,0 +1,35 @@
+import { Module } from '@nestjs/common';
+import { UsersModule } from './users/users.module.js';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { LoggerModule } from 'nestjs-pino';
+import { AuthModule } from './auth/auth.module.js';
+
+@Module({
+  imports: [
+    LoggerModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) => {
+        const isProduction = configService.get('NODE_ENV') === 'production';
+
+        return {
+          pinoHttp: {
+            transport: isProduction ? undefined : {
+              target: 'pino-pretty',
+              options: {
+                singleLine: true
+              }
+            },
+            level: isProduction ? 'info' : 'debug'
+          }
+        }
+
+      },
+      inject: [ConfigService]
+    }),
+    ConfigModule.forRoot({ isGlobal: true }),
+    UsersModule,
+    AuthModule],
+  controllers: [],
+  providers: [],
+})
+export class AppModule {}
