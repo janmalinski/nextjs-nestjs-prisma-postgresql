@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { UsersModule } from './users/users.module.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 
@@ -25,7 +26,7 @@ import { LoggerModule } from 'nestjs-pino';
       inject: [ConfigService]
     }),
     ConfigModule.forRoot({ isGlobal: true }),
-  ],
+    UsersModule],
   controllers: [],
   providers: [],
 })
